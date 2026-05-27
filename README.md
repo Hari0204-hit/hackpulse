@@ -61,7 +61,7 @@ Screenshots and development journey are available inside the `project-journey` f
 
 ## Author
 
-Built by Harikesh
+Built by Harikesh & Keerthana
 
 ```
 ```
