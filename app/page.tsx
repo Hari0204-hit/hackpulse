@@ -1,65 +1,139 @@
-import Image from "next/image";
+"use client";
+
+import { motion } from "framer-motion";
+import StatsCard from "../components/dashboard/StatsCard";
+import TaskBoard from "../components/tasks/TaskBoard";
+import ProductivityChart from "../components/analytics/ProductivityChart";
+import ActivityFeed from "../components/activity/ActivityFeed";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <main className="relative min-h-screen bg-gradient-to-br from-black via-zinc-950 to-blue-950 text-white flex overflow-hidden">
+      {/* Background Glow Effects */}
+<div className="absolute top-0 left-0 w-[500px] h-[500px] bg-blue-500/10 blur-[120px] rounded-full"></div>
+
+<div className="absolute bottom-0 right-0 w-[400px] h-[400px] bg-purple-500/10 blur-[120px] rounded-full"></div>
+
+      {/* Sidebar */}
+      <aside className="w-64 border-r border-zinc-800 p-6 hidden lg:block">
+        <h1 className="text-3xl font-extrabold mb-10">
+          HackPulse
+        </h1>
+
+<nav className="space-y-3">
+
+  <div className="bg-blue-600/20 border border-blue-500/30 text-blue-400 px-4 py-3 rounded-xl font-medium cursor-pointer">
+    Dashboard
+  </div>
+
+  <div className="hover:bg-zinc-900 hover:text-white text-zinc-400 px-4 py-3 rounded-xl transition cursor-pointer">
+    Tasks
+  </div>
+
+  <div className="hover:bg-zinc-900 hover:text-white text-zinc-400 px-4 py-3 rounded-xl transition cursor-pointer">
+    Focus Mode
+  </div>
+
+  <div className="hover:bg-zinc-900 hover:text-white text-zinc-400 px-4 py-3 rounded-xl transition cursor-pointer">
+    Analytics
+  </div>
+
+</nav>
+      </aside>
+
+      {/* Main Content */}
+      <section className="flex-1 pt-24 lg:pt-8 p-4 md:p-8 overflow-y-auto backdrop-blur-sm">
+        {/* Mobile Header */}
+<div className="lg:hidden fixed top-0 left-0 right-0 z-50 bg-black/70 backdrop-blur-xl border-b border-zinc-800 px-4 py-4 flex items-center justify-between">
+
+  <h1 className="text-2xl font-bold">
+    HackPulse
+  </h1>
+
+  <button className="bg-zinc-900 border border-zinc-700 px-4 py-2 rounded-xl">
+    Menu
+  </button>
+
+</div>
+
+        <div className="mb-10">
+          <h2 className="text-5xl font-extrabold mb-2">
+            Welcome Back
+          </h2>
+
+          <p className="text-zinc-400 text-lg">
+            Track your hackathon productivity and ship faster.
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        {/* Stats Cards */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+          className="grid grid-cols-1 md:grid-cols-3 gap-6"
+        >
+          <StatsCard
+            title="Pending Tasks"
+            value="12 Active"
+          />
+
+          <StatsCard
+            title="Focus Hours"
+            value="18.5 hrs"
+          />
+
+          <StatsCard
+            title="Project Progress"
+            value="74% Complete"
+          />
+        </motion.div>
+
+        {/* Productivity Panels */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-10">
+
+          <div className="border border-zinc-800 bg-zinc-900 rounded-2xl p-6">
+            <p className="text-zinc-400 mb-2">
+              Current Sprint
+            </p>
+
+            <h3 className="text-3xl font-bold mb-4">
+              Finish-Up-A-Thon
+            </h3>
+
+            <div className="space-y-3 text-zinc-300">
+              <p>🚀 UI Revamp Completed</p>
+              <p>⏳ Analytics Module In Progress</p>
+              <p>🔥 6 Day Productivity Streak</p>
+            </div>
+          </div>
+
+          <div className="border border-zinc-800 bg-zinc-900 rounded-2xl p-6">
+            <p className="text-zinc-400 mb-2">
+              Deadline Tracker
+            </p>
+
+            <h3 className="text-5xl font-extrabold mb-3">
+              11 Days
+            </h3>
+
+            <p className="text-zinc-400">
+              Remaining until final submission.
+            </p>
+
+            <div className="w-full bg-zinc-800 h-3 rounded-full mt-6">
+              <div className="bg-blue-500 h-3 rounded-full w-[74%]"></div>
+            </div>
+          </div>
+
         </div>
-      </main>
-    </div>
+
+        {/* Task Board */}
+        <TaskBoard />
+        <ProductivityChart />
+        <ActivityFeed />
+
+      </section>
+    </main>
   );
 }
